@@ -517,5 +517,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script type="module" src="script.js"></script>
 <script type="module" src="vote.js"></script>
+<script>
+// vote.js가 아예 실행되지 않으면(파일이 없거나 미리보기 화면이면) '불러오는 중'에 멈추지 않게 안내해요.
+setTimeout(function () {
+  if (window.voteReady) return;
+  var t = location.protocol.indexOf('http') !== 0
+    ? '이 화면에서는 투표가 작동하지 않아요. GitHub에 올린 사이트 주소로 열어 주세요.'
+    : '투표 기능을 불러오지 못했어요. vote.js 파일을 index.html과 같은 폴더에 올렸는지 확인해 주세요.';
+  document.querySelectorAll('.vote .vmsg').forEach(function (m) { m.textContent = t; });
+}, 8000);
+</script>
 </body>
 </html>
